@@ -1,0 +1,25 @@
+# Архитектура цели — обычный ПК x86_64
+BR2_x86_64=y
+
+# Настройки системы
+BR2_HOSTNAME="cnc-os"
+BR2_TARGET_GENERIC_ROOT_PASSWD=""
+BR2_TARGET_GENERIC_GETTY_PORT="tty1"
+
+# Ядро Linux
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_DEFCONFIG="x86_64"
+
+# Утилиты для работы с ЧПУ и портом
+BR2_PACKAGE_PYTHON3=y
+BR2_PACKAGE_PYTHON3_PY_SERIAL=y
+BR2_PACKAGE_MINICOM=y
+BR2_PACKAGE_PCIUTILS=y
+
+# Загрузчик GRUB2
+BR2_TARGET_GRUB2=y
+BR2_TARGET_GRUB2_BOOT_LOCATION="first_sector"
+
+# Образ: гибридный ISO, который пишется Rufus'ом
+BR2_TARGET_ROOTFS_ISO9660=y
+BR2_TARGET_ROOTFS_ISO9660_HYBRID=y
